@@ -59,37 +59,46 @@ export const findUidText = () => {
 
 /** 检测派蒙图标（判断处于大世界） */
 export const findPaimon = () => {
-  const list = onnxManager.uiDet.detect();
+  const list = onnxManager.uiDet.detect({ confidence: 0.7 });
   const iro = findYoloRegion(
     list,
-    item => item.name === "paimon" && item.x < 960 && item.y + item.height < 120
+    item => item.name === "paimon" && item.x + item.width <= 120 && item.y + item.height <= 120
   );
   return drawingBoard.detect(iro);
 };
 /** 检测禁止联机按钮 */
 export const findSinglePlayerBtn = () => {
-  const list = onnxManager.uiDet.detect();
+  const list = onnxManager.uiDet.detect({ confidence: 0.6 });
   const iro = findYoloRegion(
     list,
-    item => item.name === "single player" && item.x < 960 && item.y + item.height < 120
+    item =>
+      item.name === "single player" &&
+      item.x + item.width >= 280 &&
+      item.x + item.width <= 400 &&
+      item.y + item.height <= 120
   );
   return drawingBoard.detect(iro);
 };
 /** 检测奇域派蒙图标（判断处于奇域大厅） */
 export const findBeyondPaimon = () => {
-  const list = onnxManager.uiDet.detect();
+  const list = onnxManager.uiDet.detect({ confidence: 0.7 });
   const iro = findYoloRegion(
     list,
-    item => item.name === "beyond paimon" && item.x < 960 && item.y + item.height < 120
+    item =>
+      item.name === "beyond paimon" && item.x + item.width <= 120 && item.y + item.height <= 120
   );
   return drawingBoard.detect(iro);
 };
 /** 检测奇域大厅按钮（判断处于奇域大厅） */
 export const findBeyondHall = () => {
-  const list = onnxManager.uiDet.detect();
+  const list = onnxManager.uiDet.detect({ confidence: 0.7 });
   const iro = findYoloRegion(
     list,
-    item => item.name === "beyond hall" && item.x < 960 && item.y + item.height < 120
+    item =>
+      item.name === "beyond hall" &&
+      item.x + item.width >= 280 &&
+      item.x + item.width <= 400 &&
+      item.y + item.height <= 120
   );
   return drawingBoard.detect(iro);
 };
@@ -240,14 +249,17 @@ export const findStarlitGalaVoteBtn = () => {
 /** 关卡：检测关卡退出按钮 */
 export const findLeave = () => {
   const list = onnxManager.uiDet.detect({ confidence: 0.75 });
-  const iro = findYoloRegion(list, item => item.name === "leave");
+  const iro = findYoloRegion(
+    list,
+    item => item.name === "leave" && item.x + item.width <= 120 && item.y + item.height <= 120
+  );
   return drawingBoard.detect(iro);
 };
 /** 关卡：检测关卡加载图标 */
 export const findLoading = () => {
   const list = onnxManager.uiDet.detect({ confidence: 0.8 });
   const iro = findYoloRegion(list, item => {
-    return item.name === "beyond stage loading" && item.x > 1075 && item.y > 660;
+    return item.name === "beyond stage loading" && item.x >= 1500 && item.y >= 660;
   });
   return drawingBoard.detect(iro);
 };
@@ -268,10 +280,13 @@ export const findGotTeyvatBtn = () => {
 
 /** 纪游：查找诸界纪游按钮 */
 export const findBeyondBattlepassBtn = () => {
-  const list = onnxManager.uiDet.detect();
+  const list = onnxManager.uiDet.detect({ confidence: 0.45 });
   const iro = findYoloRegion(
     list,
-    item => item.name === "beyond battle pass" && item.x > 300 && item.y + item.height < 120
+    item =>
+      item.name === "beyond battle pass" &&
+      item.x + item.width >= 1200 &&
+      item.y + item.height <= 120
   );
   return drawingBoard.detect(iro);
 };
