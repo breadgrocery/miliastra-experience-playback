@@ -6,6 +6,7 @@
 - 新增 `loadingTimeout` 配置项（默认 30 秒，范围 1-60 秒），加载图标出现并超过指定时间后视作已进入关卡，适配隐藏左上角退出按钮的关卡
 - 引入编辑距离，提升文字 OCR 容错
 - 优化异常恢复流程健壮性，在大厅或非关卡界面报错时避免强退超时中断后续任务与奖励领取
+- 奇域关卡 `轰鸣木桩` 场地改动，调整内置通关脚本
 
 ## [0.1.31](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/0.1.31)
 

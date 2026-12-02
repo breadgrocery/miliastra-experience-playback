@@ -118,10 +118,11 @@ const settings = defineSettings([
   }
 ]);
 
-/** 覆写脚本设置类型定义 */
-type GlobalSettings = ExtractSettingsMap<typeof settings> & Record<string, any>;
+/** 定义脚本设置类型 */
 declare global {
-  var settings: GlobalSettings;
+  interface ScriptSettingsRegistry {
+    settings: ExtractSettingsMap<typeof settings>;
+  }
 }
 
 export default settings;

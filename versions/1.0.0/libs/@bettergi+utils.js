@@ -94,7 +94,7 @@ const getErrorMessage = err => {
   return err && typeof err === "object" ? JSON.stringify(err) : "Unknown error";
 };
 /**
- * 判断是否为主机异常
+ * 判断是否为宿主异常
  * @param err 异常对象
  */
 const isHostException = err => {
@@ -214,7 +214,7 @@ const findImageWithinBounds = (image, x, y, w, h, config = {}) => {
  */
 const findFirstRegion = (ir, ro, predicate) => {
   const candidates = ir.findMulti(ro);
-  for (let i = 0; i < candidates.count; i++) if (predicate(candidates[i])) return candidates[i];
+  for (const candidate of candidates) if (predicate(candidate)) return candidate;
 };
 /**
  * 文本匹配
