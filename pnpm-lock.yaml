@@ -11,8 +11,8 @@ importers:
         specifier: ^0.2.23
         version: 0.2.23
       "@bettergi/types":
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.2.2
+        version: 0.2.2
       "@bettergi/utils":
         specifier: ^0.1.37
         version: 0.1.37
@@ -116,10 +116,10 @@ packages:
       }
     hasBin: true
 
-  "@bettergi/types@0.2.0":
+  "@bettergi/types@0.2.2":
     resolution:
       {
-        integrity: sha512-q9TLH0a2T4HijZ6rZl5pGmMEvYQpPHIyC+t4uz86joieCHJ0kKElwdS/ttj74AyE62/s/rNs2JN19f1ANTWWsA==
+        integrity: sha512-Ze7kJANZbDiYVYp5/MlLViC28tSWuLrbGmSZ9Z8/hGL0cHPMawIAlCLzBJMXbarnE5dT4X0xV2Ye83iFLGdEOA==
       }
 
   "@bettergi/utils@0.1.37":
@@ -2471,7 +2471,7 @@ snapshots:
 
   "@bettergi/cli@0.2.23":
     dependencies:
-      "@bettergi/types": 0.2.0
+      "@bettergi/types": 0.2.2
       c12: 3.3.4
       fs-extra: 11.4.1
       oxfmt: 0.81.0
@@ -2486,11 +2486,11 @@ snapshots:
       - svelte
       - vite-plus
 
-  "@bettergi/types@0.2.0": {}
+  "@bettergi/types@0.2.2": {}
 
   "@bettergi/utils@0.1.37":
     dependencies:
-      "@bettergi/types": 0.2.0
+      "@bettergi/types": 0.2.2
 
   "@cacheable/memory@2.2.0":
     dependencies:
