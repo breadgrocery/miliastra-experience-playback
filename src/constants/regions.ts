@@ -103,6 +103,20 @@ export const findBeyondHall = () => {
   return drawingBoard.detect(iro);
 };
 
+/** 房间：查找物品过期对话框 */
+const itemExpiredDialogBounds = [480, 250, 960, 580] as const;
+export const findItemExpiredDialog = () => {
+  const txt = findTextWithinBounds("物品过期", ...itemExpiredDialogBounds, {
+    contains: true,
+    maxEditDistance: 1
+  });
+  return drawingBoard.text(txt);
+};
+/** 房间：查找物品过期对话框确认按钮 */
+export const findItemExpiredConfirmBtn = () => {
+  const txt = findTextWithinBounds("确认", ...itemExpiredDialogBounds, { contains: true });
+  return drawingBoard.text(txt);
+};
 /** 房间：查找搜索奇域按钮 */
 export const findAllWonderlandsBtn = () => {
   const txt = findTextWithinBounds("搜索", 1320, 0, 600, 95, { contains: true });

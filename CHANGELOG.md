@@ -3,6 +3,7 @@
 ## [1.0.1](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/1.0.1)
 
 - 适配7.3版本 UI 变动
+- 关闭人气奇域界面可能弹出的“物品过期”对话框
 
 ## [1.0.0](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/1.0.0)
 
