@@ -1,5 +1,9 @@
 # 更新日志
 
+## [1.0.1](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/1.0.1)
+
+- 适配7.3版本 UI 变动
+
 ## [1.0.0](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/1.0.0)
 
 - 使用 YOLO ONNX 目标检测替代部分 UI 图标的模板匹配识别（派蒙、禁止联机、奇域大厅、诸界纪游、关卡退出与加载图标等），要求 `bgi_version` ≥ 0.67.0
@@ -94,7 +98,7 @@
 ## [0.1.14](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/0.1.14)
 
 - 支持「经典模式」开始挑战（DPS 选人界面；要求至少手动编队过一次队伍并开始过挑战）
-- 适配「月之六」UI 变动
+- 适配「月之六」 UI 变动
 
 ## [0.1.13](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/0.1.13)
 
@@ -136,7 +140,7 @@
 
 - 修改内置通关流程：默认通关流程「深渊 100 层」已下架，改为「美景音乐播放器」
 - 「石头模拟器」通关录像改为 40 秒按 1 通关
-- 调整部分 UI 变更
+- 调整部分 UI 变动
 - 修复关闭对话框按钮 UI 调整后的适配问题
 
 ## [0.1.5](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/0.1.5)
@@ -161,7 +165,7 @@
 
 ## [0.1.1](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/0.1.1)
 
-- 修复千星奇域「月之三」UI 变动：
+- 修复千星奇域「月之三」 UI 变动：
   - 按钮「全部奇域」→「搜索奇域」
   - 标题「全部奇域」→「搜索奇域」
 

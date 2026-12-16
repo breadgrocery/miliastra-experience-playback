@@ -201,8 +201,16 @@ export const findEditStageSaveBtn = () => {
   const txt = findTextWithinBounds("管理", 1220, 980, 700, 100);
   return drawingBoard.text(txt);
 };
+const saveTableBounds = [52, 263, 1814, 696];
+const saveHeaderHeight = 50;
+const saveImageWidth = 158;
+const saveListViewBounds = [
+  saveTableBounds[0] + saveImageWidth,
+  saveTableBounds[1] + saveHeaderHeight,
+  saveTableBounds[2] - saveImageWidth,
+  saveTableBounds[3] - saveHeaderHeight
+];
 /** 存档：查找存档时间占位符 */
-const saveListViewBounds = [210, 248, 1650, 670];
 export const findSaveTimePlaceholder = () => {
   const [x, y, w, h] = saveListViewBounds;
   return findTextWithinBounds("1970年", x, y, w, h, { contains: true, maxEditDistance: 2 });
@@ -218,16 +226,30 @@ export const findSaveToDeletePos = (keyword: string) => {
 };
 /** 存档：查找局外存档列头 */
 export const findExternalSaveColumnPos = () => {
-  const txt = findTextWithinBounds("局外", 55, 190, 1810, 50, { contains: true });
+  const txt = findTextWithinBounds(
+    "局外",
+    saveTableBounds[0],
+    saveTableBounds[1],
+    saveTableBounds[2],
+    saveHeaderHeight,
+    { contains: true }
+  );
   return drawingBoard.text(txt);
 };
 /** 存档：查找删除局外存档复选框已选中状态 */
 export const findDeleteExternalSaveChecked = (colPos: number) => {
   const img = "assets/Checkbox_Checked.png";
-  const iro = findImageWithinBounds(img, colPos, 250, 290, 710, {
-    threshold: 0.8,
-    use3Channels: true
-  });
+  const iro = findImageWithinBounds(
+    img,
+    colPos,
+    saveListViewBounds[1],
+    290,
+    saveListViewBounds[3],
+    {
+      threshold: 0.8,
+      use3Channels: true
+    }
+  );
   return drawingBoard.img(iro);
 };
 /** 存档：查找删除关卡存档按钮 */
