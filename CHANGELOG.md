@@ -1,5 +1,9 @@
 # 更新日志
 
+## [1.0.2](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/1.0.2)
+
+- 调整奇域界面的判断条件，解决打开时并不一定是“人气奇域”的情况
+
 ## [1.0.1](https://github.com/breadgrocery/miliastra-experience-playback/tree/main/versions/1.0.1)
 
 - 适配7.3版本 UI 变动

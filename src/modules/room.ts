@@ -2,6 +2,7 @@
 import {
   clickToChooseFirstSearchResult,
   findAllWonderlandsBtn,
+  findBeyondFavoritesBtn,
   findClearInputBtn,
   findConfirmBtn,
   findCreateRoomBtn,
@@ -19,9 +20,9 @@ import { isInLobby } from "./lobby";
 
 const isInRoom = () => findHeaderTitle("房间", { contains: true }) !== undefined;
 
-/** 打开人气奇域 */
+/** 打开奇域界面 */
 export const goToRecommendedWonderlands = async () => {
-  log.info("打开人气奇域界面...");
+  log.info("打开奇域界面...");
   await assertRegionAppearing(
     () => {
       /** 关闭可能弹出的“物品过期”对话框 */
@@ -29,9 +30,9 @@ export const goToRecommendedWonderlands = async () => {
         findItemExpiredConfirmBtn()?.click();
         return undefined;
       }
-      return findHeaderTitle("人气", { contains: true });
+      return findBeyondFavoritesBtn();
     },
-    "打开人气奇域界面超时",
+    "打开奇域界面超时",
     () => {
       keyPress("VK_F6");
     },

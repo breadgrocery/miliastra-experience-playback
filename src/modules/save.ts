@@ -21,7 +21,7 @@ import { goToRecommendedWonderlands } from "./room";
 
 /** 进入管理关卡存档界面 */
 const goToManageStageSave = async () => {
-  /** 打开人气奇域 */
+  /** 打开奇域界面 */
   await goToRecommendedWonderlands();
 
   /** 打开奇域收藏->管理关卡 */
